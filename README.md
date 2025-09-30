@@ -1,3 +1,22 @@
+# AI Healthcare Platform – Monorepo
+
+Monorepo with a Spring Boot backend, React frontend, LangFlow orchestration, and MySQL.
+
+## Structure
+- `backend/` – Java Spring Boot services
+- `frontend/` – React app
+- `infra/` – Docker Compose and ops configs
+
+## Quickstart
+1) Copy envs: `cp backend/.env.example backend/.env && cp frontend/.env.example frontend/.env`
+2) Start DB: `docker compose -f infra/compose.yml up -d`
+3) Run backend: see `backend/README.md`
+4) Run frontend: see `frontend/README.md`
+
+## Notes
+- Use Astra DB for long-term chat memory (optional).
+- Configure LangFlow endpoint and Google Generative AI API key in env files.
+
 # Avinya 3.0 - AI-Powered Holistic Health Assistant
 
 ## 🚀 Project Overview
