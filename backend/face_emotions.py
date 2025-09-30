@@ -8,7 +8,7 @@ from deepface import DeepFace
 from collections import Counter
 import threading
 
-app = Flask(_name)  # ✅ Fixed _name issue
+app = Flask(__name__)
 CORS(app)
 
 mood_history = []
@@ -96,5 +96,5 @@ def trigger_webcam():
     webcam_thread.start()
     return jsonify({"message": "Webcam analysis started!"})
 
-if _name_ == "_main":  # ✅ Fixed _name issue
-    app.run(debug=True, port=5000)
+if __name__ == "__main__":
+    app.run(debug=True, host='0.0.0.0', port=5000)
