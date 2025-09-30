@@ -5,21 +5,14 @@ export async function POST(request: Request) {
     const { message } = await request.json()
 
     const controller = new AbortController()
-    const timeoutId = setTimeout(() => controller.abort(), 160000) // 1 minute timeout
+    const timeoutId = setTimeout(() => controller.abort(), 60000)
 
-    const response = await fetch('https://api.langflow.astra.datastax.com/lf/5628d9f3-2ba9-4939-aaf7-c0699079f94b/api/v1/run/4c1c95b9-636a-4584-977d-fb1c9045259c?stream=false', {
+    const response = await fetch(`${process.env.BACKEND_URL || 'http://localhost:8080'}/api/chat`, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${process.env.LANGFLOW_API_TOKEN}`
+        'Content-Type': 'application/json'
       },
-      body: JSON.stringify({
-        input_value: message,
-        output_type: 'chat',
-        input_type: 'chat',
-        tweaks: {
-        }
-      }),
+      body: JSON.stringify({ message }),
       signal: controller.signal
     })
 
@@ -29,15 +22,7 @@ export async function POST(request: Request) {
       throw new Error(`HTTP error! status: ${response.status}`)
     }
 
-    const text = await response.text()
-    let data
-    try {
-      data = JSON.parse(text)
-    } catch (e) {
-      console.error('Failed to parse JSON:', text)
-      throw new Error('Invalid JSON response from API')
-    }
-
+    const data = await response.json()
     return NextResponse.json(data)
   } catch (error) {
     console.error('Error:', error)
